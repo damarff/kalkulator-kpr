@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="theme-color" content="#fafafa">
-<meta name="description" content="Kalkulator KPR gratis: hitung cicilan rumah dengan bunga fixed lalu floating, biaya awal, dan tabel angsuran. Semua dihitung di browser, tanpa daftar.">
-<title>Kalkulator KPR — Cicilan rumahmu, kelihatan sebelum ke bank</title>
+<meta name="description" content="Free mortgage calculator: compute home loan payments with a fixed rate then floating, upfront costs, and a payment schedule. Everything is calculated in your browser, no sign-up.">
+<title>Mortgage Calculator — See your monthly home loan payment before the bank does</title>
 <style>
 @font-face{font-family:"Poppins";src:url(assets/fonts/poppins-500.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
 @font-face{font-family:"Poppins";src:url(assets/fonts/poppins-600.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap}
@@ -29,7 +29,10 @@ button{font:inherit;color:inherit}
 @media (min-width:900px){.wadah{max-width:760px}}
 
 /* Bar atas */
-.atas{display:flex;align-items:center;gap:10px;padding:18px 0 4px}
+.atas{display:flex;align-items:center;gap:10px;padding:18px 0 4px;flex-wrap:wrap}
+.lang-switch{display:flex;gap:6px}
+.lang-btn{min-height:34px;padding:0 13px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font:700 13px var(--font);cursor:pointer;color:var(--ink)}
+.lang-btn[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .atas .logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:17px;letter-spacing:-.01em;text-decoration:none}
 .atas .logo .dot{width:12px;height:12px;border-radius:50%;background:var(--ink);flex:none}
 .atas .chip{margin-left:auto;font-size:12.5px;font-weight:600;color:var(--ink2);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;white-space:nowrap}
@@ -153,17 +156,18 @@ ol.cara li::marker{font-weight:800}
 
 <main class="wadah">
   <header class="atas">
-    <a class="logo" href="#"><span class="dot"></span>Kalkulator KPR</a>
-    <span class="chip">Gratis · Tanpa daftar</span>
+    <a class="logo" href="#"><span class="dot"></span><span data-i18n="logo">Mortgage Calculator</span></a>
+    <span class="chip" data-i18n="chip">Free · No sign-up</span>
+    <span class="lang-switch" role="group" aria-label="Bahasa / Language"><button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button><button type="button" class="lang-btn" data-lang="id" aria-pressed="false">ID</button></span>
   </header>
 
   <section class="hero" aria-labelledby="judul">
-    <div class="eyebrow">KALKULATOR KPR</div>
-    <h1 id="judul">Cicilan rumahmu, kelihatan sebelum ke bank.</h1>
-    <p>Masukin harga rumah, uang muka, dan bunga. Langsung kelihatan cicilan per bulan, total bunga, sampai dana yang mesti disiapkan di awal. Semua dihitung di browser kamu, tanpa dikirim ke mana-mana.</p>
+    <div class="eyebrow" data-i18n="eyebrow">MORTGAGE CALCULATOR</div>
+    <h1 id="judul" data-i18n="h1">See your monthly payment before the bank does.</h1>
+    <p data-i18n="hero_p">Enter the house price, down payment, and rates. Instantly see your monthly payment, total interest, and the cash you need upfront. Everything is calculated in your browser — nothing is sent anywhere.</p>
     <div class="aksi">
-      <button class="btn-lingkaran" type="button" id="ke-hitung" aria-label="Mulai hitung"><svg class="ikon" aria-hidden="true"><use href="#i-arrow-down"/></svg></button>
-      <span>Mulai hitung, 30 detik</span>
+      <button class="btn-lingkaran" type="button" id="ke-hitung" aria-label="Start calculating" data-i18n-aria="cta_aria"><svg class="ikon" aria-hidden="true"><use href="#i-arrow-down"/></svg></button>
+      <span data-i18n="cta_text">Start calculating — 30 seconds</span>
     </div>
     <figure aria-hidden="true">
       <svg viewBox="0 0 320 216" fill="none" stroke="#111214" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -189,146 +193,146 @@ ol.cara li::marker{font-weight:800}
         <circle cx="238" cy="100" r="2.5" fill="#111214" stroke="none"/>
         <circle cx="92" cy="96" r="2.5" fill="#111214" stroke="none"/>
       </svg>
-      <figcaption>Ilustrasi: rumah, tanaman, dan koin. Bukan foto, digambar garis.</figcaption>
+      <figcaption data-i18n="figcaption">Illustration: a house, plants, and coins. Line drawing, not a photo.</figcaption>
     </figure>
   </section>
 
   <section id="hitung" aria-labelledby="judul-hitung">
-    <h2 id="judul-hitung">Simulasimu</h2>
-    <p class="sub">Geser atau ketik angkanya. Hasil langsung berubah.</p>
+    <h2 id="judul-hitung" data-i18n="h2_sim">Your simulation</h2>
+    <p class="sub" data-i18n="sub_sim">Drag or type the numbers. Results update instantly.</p>
 
     <div class="kartu">
-      <label class="field" for="harga">Harga properti <span class="ket" id="harga-tampil">Rp600 jt</span></label>
-      <div class="input-wrap"><input class="input" id="harga" inputmode="numeric" autocomplete="off" value="600.000.000" aria-describedby="harga-bantuan"></div>
-      <input type="range" id="harga-slider" min="100000000" max="5000000000" step="10000000" value="600000000" aria-label="Geser harga properti">
-      <div class="bantuan" id="harga-bantuan">Rp100 jt sampai Rp5 M.</div>
+      <label class="field" for="harga"><span data-i18n="label_harga">Property price</span> <span class="ket" id="harga-tampil">Rp600m</span></label>
+      <div class="input-wrap"><input class="input" id="harga" inputmode="numeric" autocomplete="off" value="600,000,000" aria-describedby="harga-bantuan"></div>
+      <input type="range" id="harga-slider" min="100000000" max="5000000000" step="10000000" value="600000000" aria-label="Drag to change the property price" data-i18n-aria="slider_aria">
+      <div class="bantuan" id="harga-bantuan" data-i18n="help_harga">From Rp100m to Rp5B.</div>
 
-      <label class="field">Uang muka (DP) <span class="ket" id="dp-tampil">Rp120 jt · 20%</span></label>
-      <div class="pil-bar" role="group" aria-label="Persen uang muka">
+      <label class="field"><span data-i18n="label_dp">Down payment (DP)</span> <span class="ket" id="dp-tampil">Rp120m · 20%</span></label>
+      <div class="pil-bar" role="group" aria-label="Down payment percentage" data-i18n-aria="dp_group_aria">
         <button type="button" class="pil" data-dp-pct="10" aria-pressed="false">10%</button>
         <button type="button" class="pil" data-dp-pct="20" aria-pressed="true">20%</button>
         <button type="button" class="pil" data-dp-pct="30" aria-pressed="false">30%</button>
-        <button type="button" class="pil" data-dp-pct="0" aria-pressed="false">Lainnya</button>
+        <button type="button" class="pil" data-dp-pct="0" aria-pressed="false" data-i18n="pill_other">Other</button>
       </div>
       <div class="pil-row" style="margin-top:10px">
-        <div class="input-wrap"><input class="input" id="dp" inputmode="numeric" autocomplete="off" value="120.000.000" aria-label="Uang muka dalam rupiah"></div>
+        <div class="input-wrap"><input class="input" id="dp" inputmode="numeric" autocomplete="off" value="120,000,000" aria-label="Down payment in rupiah" data-i18n-aria="dp_input_aria"></div>
       </div>
-      <div class="bantuan">Bank biasanya minta DP 10–30%. Makin besar DP, makin kecil cicilan.</div>
+      <div class="bantuan" data-i18n="help_dp">Banks usually ask for 10–30% down. The bigger the down payment, the smaller the monthly payment.</div>
 
       <div class="grid2">
         <div>
-          <label class="field" for="bunga-fixed">Bunga fixed</label>
-          <div class="input-wrap"><input class="input" id="bunga-fixed" type="text" inputmode="decimal" autocomplete="off" value="6.75"><span class="sufiks">% / thn</span></div>
+          <label class="field" for="bunga-fixed" data-i18n="label_fixed">Fixed rate</label>
+          <div class="input-wrap"><input class="input" id="bunga-fixed" type="text" inputmode="decimal" autocomplete="off" value="6.75"><span class="sufiks" data-i18n="suffix_yr">% / yr</span></div>
         </div>
         <div>
-          <label class="field">Masa fixed</label>
-          <div class="pil-bar" role="group" aria-label="Lama bunga fixed">
-            <button type="button" class="pil" data-fixed-thn="1" aria-pressed="false">1 thn</button>
-            <button type="button" class="pil" data-fixed-thn="2" aria-pressed="false">2 thn</button>
-            <button type="button" class="pil" data-fixed-thn="3" aria-pressed="true">3 thn</button>
-            <button type="button" class="pil" data-fixed-thn="5" aria-pressed="false">5 thn</button>
+          <label class="field" data-i18n="label_fixed_period">Fixed period</label>
+          <div class="pil-bar" role="group" aria-label="Fixed-rate period" data-i18n-aria="fixed_group_aria">
+            <button type="button" class="pil" data-fixed-thn="1" aria-pressed="false" data-i18n="y1">1 yr</button>
+            <button type="button" class="pil" data-fixed-thn="2" aria-pressed="false" data-i18n="y2">2 yrs</button>
+            <button type="button" class="pil" data-fixed-thn="3" aria-pressed="true" data-i18n="y3">3 yrs</button>
+            <button type="button" class="pil" data-fixed-thn="5" aria-pressed="false" data-i18n="y5">5 yrs</button>
           </div>
         </div>
       </div>
 
-      <label class="field" for="bunga-float">Bunga floating (setelah masa fixed)</label>
-      <div class="input-wrap"><input class="input" id="bunga-float" type="text" inputmode="decimal" autocomplete="off" value="11"><span class="sufiks">% / thn</span></div>
-      <div class="bantuan">Bunga floating ikut suku bunga pasar. Angka di atas cuma contoh, cek ke bank.</div>
+      <label class="field" for="bunga-float" data-i18n="label_float">Floating rate (after the fixed period)</label>
+      <div class="input-wrap"><input class="input" id="bunga-float" type="text" inputmode="decimal" autocomplete="off" value="11"><span class="sufiks" data-i18n="suffix_yr">% / yr</span></div>
+      <div class="bantuan" data-i18n="help_float">The floating rate follows market rates. The number above is just an example — check with your bank.</div>
 
-      <label class="field">Tenor</label>
-      <div class="pil-bar" role="group" aria-label="Tenor kredit">
-        <button type="button" class="pil" data-tenor="10" aria-pressed="false">10 thn</button>
-        <button type="button" class="pil" data-tenor="15" aria-pressed="false">15 thn</button>
-        <button type="button" class="pil" data-tenor="20" aria-pressed="true">20 thn</button>
-        <button type="button" class="pil" data-tenor="25" aria-pressed="false">25 thn</button>
-        <button type="button" class="pil" data-tenor="30" aria-pressed="false">30 thn</button>
+      <label class="field" data-i18n="label_tenor">Loan term</label>
+      <div class="pil-bar" role="group" aria-label="Loan term" data-i18n-aria="tenor_group_aria">
+        <button type="button" class="pil" data-tenor="10" aria-pressed="false" data-i18n="t10">10 yrs</button>
+        <button type="button" class="pil" data-tenor="15" aria-pressed="false" data-i18n="t15">15 yrs</button>
+        <button type="button" class="pil" data-tenor="20" aria-pressed="true" data-i18n="t20">20 yrs</button>
+        <button type="button" class="pil" data-tenor="25" aria-pressed="false" data-i18n="t25">25 yrs</button>
+        <button type="button" class="pil" data-tenor="30" aria-pressed="false" data-i18n="t30">30 yrs</button>
       </div>
 
-      <label class="field" for="gaji">Gaji bulanan (opsional) <span class="ket">buat cek rasio cicilan</span></label>
-      <div class="input-wrap"><input class="input" id="gaji" inputmode="numeric" autocomplete="off" placeholder="mis. 12.000.000"></div>
+      <label class="field" for="gaji"><span data-i18n="label_gaji">Monthly salary (optional)</span> <span class="ket" data-i18n="gaji_ket">to check the payment-to-salary ratio</span></label>
+      <div class="input-wrap"><input class="input" id="gaji" inputmode="numeric" autocomplete="off" placeholder="e.g. 12,000,000" data-i18n-ph="gaji_ph"></div>
       <p class="salah" id="pesan-salah" role="alert" hidden></p>
     </div>
   </section>
 
   <section id="hasil" aria-labelledby="judul-hasil" aria-live="polite">
-    <h2 id="judul-hasil">Hasilnya</h2>
-    <p class="sub">Anuitas, bunga fixed dulu baru floating.</p>
+    <h2 id="judul-hasil" data-i18n="h2_hasil">Your results</h2>
+    <p class="sub" data-i18n="sub_hasil">Annuity: fixed rate first, then floating.</p>
 
     <div class="kartu hasil-utama">
-      <div class="label">CICILAN PER BULAN · 3 TAHUN PERTAMA</div>
-      <div class="angka" id="cicilan-1">Rp3.649.747</div>
-      <div class="per" id="cicilan-1-ket">bunga fixed 6,75% · tenor 20 tahun</div>
-      <div class="nanti" id="cicilan-2">Setelah tahun ke-4: <b>Rp4.799.754</b>/bln · floating 11%</div>
+      <div class="label" id="cicilan-1-label">MONTHLY PAYMENT · FIRST 3 YEARS</div>
+      <div class="angka" id="cicilan-1">Rp3,649,747</div>
+      <div class="per" id="cicilan-1-ket">fixed rate 6.75% · 20-year term</div>
+      <div class="nanti" id="cicilan-2">From year 4: <b>Rp4,799,754</b>/mo · floating 11%</div>
 
       <div class="cincin-wrap">
-        <div class="cincin" role="img" aria-label="Perbandingan pokok pinjaman dan total bunga">
+        <div class="cincin" role="img" aria-label="Loan principal vs total interest" data-i18n-aria="ring_aria">
           <svg viewBox="0 0 168 168" aria-hidden="true">
             <circle cx="84" cy="84" r="70" fill="none" stroke="#e9e9e9" stroke-width="16"/>
             <circle id="cincin-pokok" cx="84" cy="84" r="70" fill="none" stroke="#111214" stroke-width="16" stroke-dasharray="189.9 439.8" stroke-dashoffset="0" stroke-linecap="butt"/>
           </svg>
-          <div class="tengah"><div class="n" id="total-bayar-ringkas">Rp1,11 M</div><div class="l">total dibayar<br>selama 20 tahun</div></div>
+          <div class="tengah"><div class="n" id="total-bayar-ringkas">Rp1.11B</div><div class="l" id="ring-sub">total paid<br>over 20 years</div></div>
         </div>
         <div class="legenda">
-          <div class="baris"><span class="sw" style="background:#111214"></span><span class="nm">Pokok pinjaman</span><span class="vl" id="leg-pokok">Rp480 jt</span></div>
-          <div class="baris"><span class="sw" style="background:#d8d8d8"></span><span class="nm">Total bunga</span><span class="vl" id="leg-bunga">Rp630,5 jt</span></div>
-          <div class="baris"><span class="sw" style="background:#f1f1f1;border:1px solid #e6e6e6"></span><span class="nm">Total dibayar</span><span class="vl" id="leg-total">Rp1,11 M</span></div>
+          <div class="baris"><span class="sw" style="background:#111214"></span><span class="nm" data-i18n="leg_pokok">Loan principal</span><span class="vl" id="leg-pokok">Rp480m</span></div>
+          <div class="baris"><span class="sw" style="background:#d8d8d8"></span><span class="nm" data-i18n="leg_bunga">Total interest</span><span class="vl" id="leg-bunga">Rp630.5m</span></div>
+          <div class="baris"><span class="sw" style="background:#f1f1f1;border:1px solid #e6e6e6"></span><span class="nm" data-i18n="leg_total">Total paid</span><span class="vl" id="leg-total">Rp1.11B</span></div>
         </div>
       </div>
     </div>
 
     <div class="stat-grid">
-      <div class="stat"><div class="l">Pokok pinjaman</div><div class="v" id="stat-pokok">Rp480 jt</div><div class="k">harga dikurangi DP</div></div>
-      <div class="stat"><div class="l">Total bunga</div><div class="v" id="stat-bunga">Rp630,5 jt</div><div class="k" id="stat-bunga-ket">selama 20 tahun</div></div>
-      <div class="stat"><div class="l">Dana awal yang disiapkan</div><div class="v" id="stat-awal">Rp157,6 jt</div><div class="k">DP + biaya-biaya di bawah</div></div>
-      <div class="stat"><div class="l">Bunga vs pokok</div><div class="v" id="stat-rasio-bunga">131%</div><div class="k">total bunga dibanding pokok</div></div>
+      <div class="stat"><div class="l" data-i18n="stat_pokok">Loan principal</div><div class="v" id="stat-pokok">Rp480m</div><div class="k" data-i18n="stat_pokok_k">price minus down payment</div></div>
+      <div class="stat"><div class="l" data-i18n="stat_bunga">Total interest</div><div class="v" id="stat-bunga">Rp630.5m</div><div class="k" id="stat-bunga-ket">over 20 years</div></div>
+      <div class="stat"><div class="l" data-i18n="stat_awal">Upfront cash to prepare</div><div class="v" id="stat-awal">Rp157.6m</div><div class="k" data-i18n="stat_awal_k">Down payment + the fees below</div></div>
+      <div class="stat"><div class="l" data-i18n="stat_rasio">Interest vs principal</div><div class="v" id="stat-rasio-bunga">131%</div><div class="k" data-i18n="stat_rasio_k">total interest compared to principal</div></div>
     </div>
 
     <div class="kartu rincian" style="margin-top:14px">
-      <div class="baris"><span class="nm">Uang muka (DP)<small>20% dari harga properti</small></span><span class="vl" id="r-dp">Rp120 jt</span></div>
-      <div class="baris"><span class="nm">BPHTB 5%<small>dari harga dikurangi NPOPTKP Rp80 jt</small></span><span class="vl" id="r-bphtb">Rp26 jt</span></div>
-      <div class="baris"><span class="nm">Provisi bank 1%<small>dari pokok pinjaman</small></span><span class="vl" id="r-provisi">Rp4,8 jt</span></div>
-      <div class="baris"><span class="nm">Notaris, AJB &amp; balik nama<small>estimasi 1% dari harga properti</small></span><span class="vl" id="r-notaris">Rp6 jt</span></div>
-      <div class="baris"><span class="nm">Biaya administrasi<small>estimasi, beda tiap bank</small></span><span class="vl" id="r-admin">Rp750 rb</span></div>
-      <div class="baris total"><span class="nm">Siapkan di awal</span><span class="vl" id="r-total-awal">Rp157,6 jt</span></div>
+      <div class="baris"><span class="nm"><span data-i18n="r_dp">Down payment (DP)</span><small id="r-dp-sub">20% of the property price</small></span><span class="vl" id="r-dp">Rp120m</span></div>
+      <div class="baris"><span class="nm"><span data-i18n="r_bphtb">BPHTB 5%</span><small data-i18n="r_bphtb_sub">on the price minus the Rp80m NPOPTKP exemption</small></span><span class="vl" id="r-bphtb">Rp26m</span></div>
+      <div class="baris"><span class="nm"><span data-i18n="r_provisi">Bank fee 1%</span><small data-i18n="r_provisi_sub">on the loan principal</small></span><span class="vl" id="r-provisi">Rp4.8m</span></div>
+      <div class="baris"><span class="nm"><span data-i18n="r_notaris">Notary, sale deed &amp; title transfer</span><small data-i18n="r_notaris_sub">estimated at 1% of the property price</small></span><span class="vl" id="r-notaris">Rp6m</span></div>
+      <div class="baris"><span class="nm"><span data-i18n="r_admin">Admin fee</span><small data-i18n="r_admin_sub">estimate, varies by bank</small></span><span class="vl" id="r-admin">Rp750k</span></div>
+      <div class="baris total"><span class="nm" data-i18n="r_total">Prepare upfront</span><span class="vl" id="r-total-awal">Rp157.6m</span></div>
     </div>
 
     <div class="kartu rasio" id="kartu-rasio" hidden>
-      <div style="font-weight:800">Cicilan vs gaji</div>
+      <div style="font-weight:800" data-i18n="ratio_title">Payment vs salary</div>
       <div class="rel"><div class="isi-rel" id="rasio-bar" style="width:30%"></div></div>
-      <div style="font-size:14.5px"><b id="rasio-persen">34%</b> dari gaji bulanan (<span id="rasio-gaji">Rp12 jt</span>). <span id="rasio-catatan"></span></div>
+      <div style="font-size:14.5px"><b id="rasio-persen">34%</b> <span data-i18n="ratio_of">of your monthly salary (</span><span id="rasio-gaji">Rp12m</span>). <span id="rasio-catatan"></span></div>
     </div>
 
     <div class="aksi-hasil">
-      <button class="tombol utama" type="button" id="salin-tautan"><svg class="ikon kecil" aria-hidden="true"><use href="#i-copy"/></svg><span>Salin tautan</span></button>
-      <button class="tombol" type="button" id="reset"><svg class="ikon kecil" aria-hidden="true"><use href="#i-rotate"/></svg>Reset</button>
+      <button class="tombol utama" type="button" id="salin-tautan"><svg class="ikon kecil" aria-hidden="true"><use href="#i-copy"/></svg><span data-i18n="btn_copy">Copy link</span></button>
+      <button class="tombol" type="button" id="reset"><svg class="ikon kecil" aria-hidden="true"><use href="#i-rotate"/></svg><span data-i18n="btn_reset">Reset</span></button>
     </div>
 
     <details class="tabel">
-      <summary>Tabel angsuran per tahun <svg class="ikon kecil" aria-hidden="true"><use href="#i-caret-down"/></svg></summary>
+      <summary><span data-i18n="table_summary">Yearly payment schedule</span> <svg class="ikon kecil" aria-hidden="true"><use href="#i-caret-down"/></svg></summary>
       <div class="tabel-wrap"><table>
-        <thead><tr><th>Tahun</th><th>Cicilan</th><th>Pokok</th><th>Bunga</th><th>Sisa pinjaman</th></tr></thead>
+        <thead><tr><th data-i18n="th_year">Year</th><th data-i18n="th_pay">Payment</th><th data-i18n="th_prin">Principal</th><th data-i18n="th_int">Interest</th><th data-i18n="th_bal">Remaining balance</th></tr></thead>
         <tbody id="tabel-angsuran"></tbody>
       </table></div>
     </details>
   </section>
 
   <section aria-labelledby="judul-cara">
-    <h2 id="judul-cara">Cara hitungnya</h2>
+    <h2 id="judul-cara" data-i18n="h2_cara">How it's calculated</h2>
     <div class="kartu">
       <ol class="cara">
-        <li><b>Pokok pinjaman</b> = harga properti dikurangi uang muka.</li>
-        <li><b>Cicilan bulanan</b> pakai rumus anuitas: cicilan tetap tiap bulan, porsi bunga besar di awal lalu mengecil.</li>
-        <li><b>Bunga fixed</b> dipakai selama masa fixed. Setelah itu cicilan dihitung ulang dengan <b>bunga floating</b> dan sisa tenor.</li>
-        <li><b>BPHTB</b> = 5% × (harga − NPOPTKP Rp80 jt). NPOPTKP bisa beda tiap daerah, cek Perda setempat.</li>
-        <li>Angka di sini <b>estimasi</b>, bukan penawaran bank. Suku bunga, provisi, dan biaya notaris bisa beda.</li>
+        <li data-i18n-html="cara_1">oan principal</b> = property price minus down pay</li>
+        <li data-i18n-html="cara_2">onthly payments</b> use the annuity formula: a fixed payment each month, with the interest portion large at first and shrinking over </li>
+        <li data-i18n-html="cara_3"><b>fixed rate</b> applies during the fixed period. After that, the payment is recalculated with the <b>floating rate</b> and the remaining </li>
+        <li data-i18n-html="cara_4">PHTB</b> = 5% × (price − Rp80m NPOPTKP). The NPOPTKP amount varies by region — check your local regula</li>
+        <li data-i18n-html="cara_5">e figures are <b>estimates</b>, not a bank offer. Rates, fees, and notary costs may di</li>
       </ol>
     </div>
-    <div class="catatan"><div><b>Data kamu aman.</b> Semua hitungan jalan di browser. Tidak ada yang dikirim ke server, tidak ada akun, tidak ada iklan.</div></div>
+    <div class="catatan"><div data-i18n-html="note_safe"><b>Your data stays private.</b> All calculations run in your browser. Nothing is sent to a server, no account, no ads.</div></div>
   </section>
 
   <footer class="kaki">
     Dibuat <b>Damar Gumilar</b> · <b>damarff.github.io/kalkulator-kpr</b><br>
-    Gratis, tanpa daftar. Kalau angkanya membantu, kirim tautan simulasi ini ke yang lagi cari rumah.
+    <span data-i18n="footer_2">Free, no sign-up. If the numbers help, send this simulation link to someone house-hunting.</span>
   </footer>
 </main>
 <script>
@@ -338,14 +342,236 @@ var $ = function(id){ return document.getElementById(id); };
 var DEFAULTS = { harga:600000000, dpPct:20, bungaFixed:6.75, masaFixed:3, bungaFloat:11, tenor:20 };
 var state = { harga:DEFAULTS.harga, dp:120000000, dpPct:20, bungaFixed:6.75, masaFixed:3, bungaFloat:11, tenor:20, gaji:0 };
 
+/* ---------- Bahasa (EN default, ID opsional; pilihan tersimpan, ikut ke semua halaman situs) ---------- */
+var LANG_KEY = "lang";
+var STRINGS = {
+  "en": {
+    "doc_title": "Mortgage Calculator — See your monthly home loan payment before the bank does",
+    "meta_desc": "Free mortgage calculator: compute home loan payments with a fixed rate then floating, upfront costs, and a payment schedule. Everything is calculated in your browser, no sign-up.",
+    "logo": "Mortgage Calculator",
+    "chip": "Free · No sign-up",
+    "eyebrow": "MORTGAGE CALCULATOR",
+    "h1": "See your monthly payment before the bank does.",
+    "hero_p": "Enter the house price, down payment, and rates. Instantly see your monthly payment, total interest, and the cash you need upfront. Everything is calculated in your browser — nothing is sent anywhere.",
+    "cta_aria": "Start calculating",
+    "cta_text": "Start calculating — 30 seconds",
+    "figcaption": "Illustration: a house, plants, and coins. Line drawing, not a photo.",
+    "h2_sim": "Your simulation",
+    "sub_sim": "Drag or type the numbers. Results update instantly.",
+    "label_harga": "Property price",
+    "help_harga": "From Rp100m to Rp5B.",
+    "slider_aria": "Drag to change the property price",
+    "label_dp": "Down payment (DP)",
+    "dp_group_aria": "Down payment percentage",
+    "pill_other": "Other",
+    "dp_input_aria": "Down payment in rupiah",
+    "help_dp": "Banks usually ask for 10–30% down. The bigger the down payment, the smaller the monthly payment.",
+    "label_fixed": "Fixed rate",
+    "suffix_yr": "% / yr",
+    "label_fixed_period": "Fixed period",
+    "fixed_group_aria": "Fixed-rate period",
+    "y1": "1 yr",
+    "y2": "2 yrs",
+    "y3": "3 yrs",
+    "y5": "5 yrs",
+    "label_float": "Floating rate (after the fixed period)",
+    "help_float": "The floating rate follows market rates. The number above is just an example — check with your bank.",
+    "label_tenor": "Loan term",
+    "tenor_group_aria": "Loan term",
+    "t10": "10 yrs",
+    "t15": "15 yrs",
+    "t20": "20 yrs",
+    "t25": "25 yrs",
+    "t30": "30 yrs",
+    "label_gaji": "Monthly salary (optional)",
+    "gaji_ket": "to check the payment-to-salary ratio",
+    "gaji_ph": "e.g. 12,000,000",
+    "err_dp": "The down payment can't be equal to or larger than the property price.",
+    "err_fix": "Fix the numbers above first.",
+    "h2_hasil": "Your results",
+    "sub_hasil": "Annuity: fixed rate first, then floating.",
+    "pay_note_fixed": "fixed rate {r}% · {t}-year term",
+    "pay_note_after": "From year {y}: <b>{p}</b>/mo · floating {f}%",
+    "pay_note_same": "Fixed rate for the whole term — the payment never changes.",
+    "ring_sub": "total paid<br>over {n} years",
+    "ring_aria": "Loan principal vs total interest",
+    "leg_pokok": "Loan principal",
+    "leg_bunga": "Total interest",
+    "leg_total": "Total paid",
+    "stat_pokok": "Loan principal",
+    "stat_pokok_k": "price minus down payment",
+    "stat_bunga": "Total interest",
+    "stat_bunga_k": "over {n} years",
+    "stat_awal": "Upfront cash to prepare",
+    "stat_awal_k": "Down payment + the fees below",
+    "stat_rasio": "Interest vs principal",
+    "stat_rasio_k": "total interest compared to principal",
+    "r_dp": "Down payment (DP)",
+    "dp_of_price": "{p}% of the property price",
+    "r_bphtb": "BPHTB 5%",
+    "r_bphtb_sub": "on the price minus the Rp80m NPOPTKP exemption",
+    "r_provisi": "Bank fee 1%",
+    "r_provisi_sub": "on the loan principal",
+    "r_notaris": "Notary, sale deed & title transfer",
+    "r_notaris_sub": "estimated at 1% of the property price",
+    "r_admin": "Admin fee",
+    "r_admin_sub": "estimate, varies by bank",
+    "r_total": "Prepare upfront",
+    "ratio_title": "Payment vs salary",
+    "ratio_of": "of your monthly salary (",
+    "ratio_over": "Above 30% — banks usually want payments at most 30% of your income.",
+    "ratio_ok": "Still below the banks' 30% safety limit.",
+    "btn_copy": "Copy link",
+    "btn_copied": "Link copied",
+    "btn_reset": "Reset",
+    "table_summary": "Yearly payment schedule",
+    "th_year": "Year",
+    "th_pay": "Payment",
+    "th_prin": "Principal",
+    "th_int": "Interest",
+    "th_bal": "Remaining balance",
+    "year": "Year",
+    "h2_cara": "How it's calculated",
+    "cara_1": "<b>Loan principal</b> = property price minus down payment.",
+    "cara_2": "<b>Monthly payments</b> use the annuity formula: a fixed payment each month, with the interest portion large at first and shrinking over time.",
+    "cara_3": "The <b>fixed rate</b> applies during the fixed period. After that, the payment is recalculated with the <b>floating rate</b> and the remaining term.",
+    "cara_4": "<b>BPHTB</b> = 5% × (price − Rp80m NPOPTKP). The NPOPTKP amount varies by region — check your local regulation.",
+    "cara_5": "These figures are <b>estimates</b>, not a bank offer. Rates, fees, and notary costs may differ.",
+    "note_safe": "<b>Your data stays private.</b> All calculations run in your browser. Nothing is sent to a server, no account, no ads.",
+    "footer_2": "Free, no sign-up. If the numbers help, send this simulation link to someone house-hunting."
+  },
+  "id": {
+    "doc_title": "Kalkulator KPR — Cicilan rumahmu, kelihatan sebelum ke bank",
+    "meta_desc": "Kalkulator KPR gratis: hitung cicilan rumah dengan bunga fixed lalu floating, biaya awal, dan tabel angsuran. Semua dihitung di browser, tanpa daftar.",
+    "logo": "Kalkulator KPR",
+    "chip": "Gratis · Tanpa daftar",
+    "eyebrow": "KALKULATOR KPR",
+    "h1": "Cicilan rumahmu, kelihatan sebelum ke bank.",
+    "hero_p": "Masukin harga rumah, uang muka, dan bunga. Langsung kelihatan cicilan per bulan, total bunga, sampai dana yang mesti disiapkan di awal. Semua dihitung di browser kamu, tanpa dikirim ke mana-mana.",
+    "cta_aria": "Mulai hitung",
+    "cta_text": "Mulai hitung, 30 detik",
+    "figcaption": "Ilustrasi: rumah, tanaman, dan koin. Bukan foto, digambar garis.",
+    "h2_sim": "Simulasimu",
+    "sub_sim": "Geser atau ketik angkanya. Hasil langsung berubah.",
+    "label_harga": "Harga properti",
+    "help_harga": "Rp100 jt sampai Rp5 M.",
+    "slider_aria": "Geser harga properti",
+    "label_dp": "Uang muka (DP)",
+    "dp_group_aria": "Persen uang muka",
+    "pill_other": "Lainnya",
+    "dp_input_aria": "Uang muka dalam rupiah",
+    "help_dp": "Bank biasanya minta DP 10–30%. Makin besar DP, makin kecil cicilan.",
+    "label_fixed": "Bunga fixed",
+    "suffix_yr": "% / thn",
+    "label_fixed_period": "Masa fixed",
+    "fixed_group_aria": "Lama bunga fixed",
+    "y1": "1 thn",
+    "y2": "2 thn",
+    "y3": "3 thn",
+    "y5": "5 thn",
+    "label_float": "Bunga floating (setelah masa fixed)",
+    "help_float": "Bunga floating ikut suku bunga pasar. Angka di atas cuma contoh, cek ke bank.",
+    "label_tenor": "Tenor",
+    "tenor_group_aria": "Tenor kredit",
+    "t10": "10 thn",
+    "t15": "15 thn",
+    "t20": "20 thn",
+    "t25": "25 thn",
+    "t30": "30 thn",
+    "label_gaji": "Gaji bulanan (opsional)",
+    "gaji_ket": "buat cek rasio cicilan",
+    "gaji_ph": "mis. 12.000.000",
+    "err_dp": "Uang muka tidak boleh sama atau lebih besar dari harga properti.",
+    "err_fix": "Perbaiki angka di atas dulu.",
+    "h2_hasil": "Hasilnya",
+    "sub_hasil": "Anuitas, bunga fixed dulu baru floating.",
+    "pay_note_fixed": "bunga fixed {r}% · tenor {t} tahun",
+    "pay_note_after": "Setelah tahun ke-{y}: <b>{p}</b>/bln · floating {f}%",
+    "pay_note_same": "Bunga fixed sepanjang tenor, cicilan tidak berubah.",
+    "ring_sub": "total dibayar<br>selama {n} tahun",
+    "ring_aria": "Perbandingan pokok pinjaman dan total bunga",
+    "leg_pokok": "Pokok pinjaman",
+    "leg_bunga": "Total bunga",
+    "leg_total": "Total dibayar",
+    "stat_pokok": "Pokok pinjaman",
+    "stat_pokok_k": "harga dikurangi DP",
+    "stat_bunga": "Total bunga",
+    "stat_bunga_k": "selama {n} tahun",
+    "stat_awal": "Dana awal yang disiapkan",
+    "stat_awal_k": "DP + biaya-biaya di bawah",
+    "stat_rasio": "Bunga vs pokok",
+    "stat_rasio_k": "total bunga dibanding pokok",
+    "r_dp": "Uang muka (DP)",
+    "dp_of_price": "{p}% dari harga properti",
+    "r_bphtb": "BPHTB 5%",
+    "r_bphtb_sub": "dari harga dikurangi NPOPTKP Rp80 jt",
+    "r_provisi": "Provisi bank 1%",
+    "r_provisi_sub": "dari pokok pinjaman",
+    "r_notaris": "Notaris, AJB & balik nama",
+    "r_notaris_sub": "estimasi 1% dari harga properti",
+    "r_admin": "Biaya administrasi",
+    "r_admin_sub": "estimasi, beda tiap bank",
+    "r_total": "Siapkan di awal",
+    "ratio_title": "Cicilan vs gaji",
+    "ratio_of": "dari gaji bulanan (",
+    "ratio_over": "Di atas 30%, bank biasanya minta cicilan maksimal 30% dari penghasilan.",
+    "ratio_ok": "Masih di bawah batas aman bank 30%.",
+    "btn_copy": "Salin tautan",
+    "btn_copied": "Tautan disalin",
+    "btn_reset": "Reset",
+    "table_summary": "Tabel angsuran per tahun",
+    "th_year": "Tahun",
+    "th_pay": "Cicilan",
+    "th_prin": "Pokok",
+    "th_int": "Bunga",
+    "th_bal": "Sisa pinjaman",
+    "year": "Tahun",
+    "h2_cara": "Cara hitungnya",
+    "cara_1": "<b>Pokok pinjaman</b> = harga properti dikurangi uang muka.",
+    "cara_2": "<b>Cicilan bulanan</b> pakai rumus anuitas: cicilan tetap tiap bulan, porsi bunga besar di awal lalu mengecil.",
+    "cara_3": "<b>Bunga fixed</b> dipakai selama masa fixed. Setelah itu cicilan dihitung ulang dengan <b>bunga floating</b> dan sisa tenor.",
+    "cara_4": "<b>BPHTB</b> = 5% × (harga − NPOPTKP Rp80 jt). NPOPTKP bisa beda tiap daerah, cek Perda setempat.",
+    "cara_5": "Angka di sini <b>estimasi</b>, bukan penawaran bank. Suku bunga, provisi, dan biaya notaris bisa beda.",
+    "note_safe": "<b>Data kamu aman.</b> Semua hitungan jalan di browser. Tidak ada yang dikirim ke server, tidak ada akun, tidak ada iklan.",
+    "footer_2": "Gratis, tanpa daftar. Kalau angkanya membantu, kirim tautan simulasi ini ke yang lagi cari rumah."
+  }
+};
+var lang = "en";
+function t(k){ var d = STRINGS[lang] || STRINGS.en; return d[k] !== undefined ? d[k] : (STRINGS.en[k] !== undefined ? STRINGS.en[k] : k); }
+function dec(x){ return lang === "id" ? String(x).replace(".", ",") : String(x); }
+function getLang(){
+  try { var p = new URLSearchParams(location.search).get("lang"); if (p === "en" || p === "id") return p; } catch(e){}
+  try { var s = localStorage.getItem(LANG_KEY); if (s === "en" || s === "id") return s; } catch(e){}
+  return "en";
+}
+function applyLang(l, save){
+  lang = (l === "id") ? "id" : "en";
+  document.documentElement.lang = lang;
+  document.title = t("doc_title");
+  var md = document.querySelector('meta[name="description"]');
+  if (md) md.setAttribute("content", t("meta_desc"));
+  document.querySelectorAll("[data-i18n]").forEach(function(el){ var v = STRINGS[lang][el.getAttribute("data-i18n")]; if (v !== undefined) el.textContent = v; });
+  document.querySelectorAll("[data-i18n-html]").forEach(function(el){ var v = STRINGS[lang][el.getAttribute("data-i18n-html")]; if (v !== undefined) el.innerHTML = v; });
+  document.querySelectorAll("[data-i18n-aria]").forEach(function(el){ var v = STRINGS[lang][el.getAttribute("data-i18n-aria")]; if (v !== undefined) el.setAttribute("aria-label", v); });
+  document.querySelectorAll("[data-i18n-ph]").forEach(function(el){ var v = STRINGS[lang][el.getAttribute("data-i18n-ph")]; if (v !== undefined) el.setAttribute("placeholder", v); });
+  document.querySelectorAll(".lang-btn").forEach(function(b){ b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === lang)); });
+  if (save) { try { localStorage.setItem(LANG_KEY, lang); } catch(e){} }
+  render();
+}
+document.querySelectorAll(".lang-btn").forEach(function(b){
+  b.addEventListener("click", function(){ applyLang(b.getAttribute("data-lang"), true); });
+});
+
+
 function digits(s){ return (s||"").replace(/\D/g,""); }
-function ribuan(n){ return Math.round(n).toLocaleString("id-ID"); }
+function ribuan(n){ return Math.round(n).toLocaleString(lang === "id" ? "id-ID" : "en-US"); }
 function fmtRp(n){ return "Rp" + ribuan(n); }
 function fmtSingkat(n){
   n = Math.round(n);
-  if (n >= 1e9) return "Rp" + (n/1e9).toLocaleString("id-ID",{maximumFractionDigits:2}) + " M";
-  if (n >= 1e6) return "Rp" + (n/1e6).toLocaleString("id-ID",{maximumFractionDigits:1}) + " jt";
-  if (n >= 1e3) return "Rp" + (n/1e3).toLocaleString("id-ID",{maximumFractionDigits:0}) + " rb";
+  var loc = lang === "id" ? "id-ID" : "en-US";
+  if (n >= 1e9) return "Rp" + (n/1e9).toLocaleString(loc,{maximumFractionDigits:2}) + (lang === "id" ? " M" : "B");
+  if (n >= 1e6) return "Rp" + (n/1e6).toLocaleString(loc,{maximumFractionDigits:1}) + (lang === "id" ? " jt" : "m");
+  if (n >= 1e3) return "Rp" + (n/1e3).toLocaleString(loc,{maximumFractionDigits:0}) + (lang === "id" ? " rb" : "k");
   return fmtRp(n);
 }
 function annuity(P, pct, n){
@@ -398,37 +624,42 @@ function render(){
   var err = $("pesan-salah");
   if (state.dp >= state.harga){
     err.hidden = false;
-    err.textContent = "Uang muka tidak boleh sama atau lebih besar dari harga properti.";
+    err.textContent = t("err_dp");
     $("cicilan-1").textContent = "—";
-    $("cicilan-2").innerHTML = "Perbaiki angka di atas dulu.";
+    $("cicilan-2").innerHTML = t("err_fix");
     return;
   }
   err.hidden = true;
+  $("cicilan-1-label").textContent = lang === "id"
+    ? "CICILAN PER BULAN · " + state.masaFixed + " TAHUN PERTAMA"
+    : (state.masaFixed === 1 ? "MONTHLY PAYMENT · FIRST YEAR" : "MONTHLY PAYMENT · FIRST " + state.masaFixed + " YEARS");
   var s = simulasi();
   $("harga-tampil").textContent = fmtSingkat(state.harga);
   var dpPctNow = state.dpPct === null ? Math.round(state.dp/state.harga*100) : state.dpPct;
   $("dp-tampil").textContent = fmtSingkat(state.dp) + " · " + dpPctNow + "%";
   $("cicilan-1").textContent = fmtRp(s.pmt1);
-  $("cicilan-1-ket").textContent = "bunga fixed " + String(state.bungaFixed).replace(".", ",") + "% · tenor " + state.tenor + " tahun";
+  $("cicilan-1-ket").textContent = t("pay_note_fixed").replace("{r}", dec(state.bungaFixed)).replace("{t}", state.tenor);
   if (s.fm < s.n){
-    $("cicilan-2").innerHTML = "Setelah tahun ke-" + (state.masaFixed+1) + ": <b>" + fmtRp(s.pmt2) + "</b>/bln · floating " + String(state.bungaFloat).replace(".", ",") + "%";
+    $("cicilan-2").innerHTML = t("pay_note_after").replace("{y}", state.masaFixed+1).replace("{p}", fmtRp(s.pmt2)).replace("{f}", dec(state.bungaFloat));
   } else {
-    $("cicilan-2").innerHTML = "Bunga fixed sepanjang tenor, cicilan tidak berubah.";
+    $("cicilan-2").innerHTML = t("pay_note_same");
   }
   var C = 2*Math.PI*70;
   var frakPokok = s.totBayar > 0 ? s.pokok/s.totBayar : 1;
   var ring = $("cincin-pokok");
   ring.setAttribute("stroke-dasharray", (C*frakPokok).toFixed(1) + " " + C.toFixed(1));
   $("total-bayar-ringkas").textContent = fmtSingkat(s.totBayar);
+  $("ring-sub").innerHTML = t("ring_sub").replace("{n}", state.tenor);
   $("leg-pokok").textContent = fmtSingkat(s.pokok);
   $("leg-bunga").textContent = fmtSingkat(s.totBunga);
   $("leg-total").textContent = fmtSingkat(s.totBayar);
   $("stat-pokok").textContent = fmtSingkat(s.pokok);
   $("stat-bunga").textContent = fmtSingkat(s.totBunga);
-  $("stat-bunga-ket").textContent = "selama " + state.tenor + " tahun";
+  $("stat-bunga-ket").textContent = t("stat_bunga_k").replace("{n}", state.tenor);
   $("stat-awal").textContent = fmtSingkat(s.danaAwal);
   $("stat-rasio-bunga").textContent = Math.round(s.totBunga/s.pokok*100) + "%";
   $("r-dp").textContent = fmtSingkat(state.dp);
+  $("r-dp-sub").textContent = t("dp_of_price").replace("{p}", dpPctNow);
   $("r-bphtb").textContent = fmtSingkat(s.bphtb);
   $("r-provisi").textContent = fmtSingkat(s.provisi);
   $("r-notaris").textContent = fmtSingkat(s.notaris);
@@ -441,17 +672,16 @@ function render(){
     $("rasio-bar").style.width = Math.min(100, rasio).toFixed(0) + "%";
     $("rasio-persen").textContent = Math.round(rasio) + "%";
     $("rasio-gaji").textContent = fmtSingkat(state.gaji);
-    $("rasio-catatan").textContent = rasio > 30
-      ? "Di atas 30%, bank biasanya minta cicilan maksimal 30% dari penghasilan."
-      : "Masih di bawah batas aman bank 30%.";
+    $("rasio-catatan").textContent = rasio > 30 ? t("ratio_over") : t("ratio_ok");
   } else {
     kr.hidden = true;
   }
   var tb = $("tabel-angsuran");
-  tb.innerHTML = s.tahun.map(function(t, i){
-    return "<tr><td>Tahun " + (i+1) + "</td><td>" + fmtRp(t.cicilan) + "</td><td>" + fmtRp(t.pokok) + "</td><td>" + fmtRp(t.bunga) + "</td><td>" + fmtRp(t.sisa) + "</td></tr>";
+  tb.innerHTML = s.tahun.map(function(y, i){
+    return "<tr><td>" + t("year") + " " + (i+1) + "</td><td>" + fmtRp(y.cicilan) + "</td><td>" + fmtRp(y.pokok) + "</td><td>" + fmtRp(y.bunga) + "</td><td>" + fmtRp(y.sisa) + "</td></tr>";
   }).join("");
   var q = new URLSearchParams();
+  q.set("lang", lang);
   q.set("h", state.harga); q.set("dp", state.dp); q.set("bf", state.bungaFixed);
   q.set("mf", state.masaFixed); q.set("fl", state.bungaFloat); q.set("t", state.tenor);
   if (state.gaji > 0) q.set("g", state.gaji);
@@ -526,10 +756,10 @@ $("ke-hitung").addEventListener("click", function(){
 $("salin-tautan").addEventListener("click", function(){
   var btn = this, label = btn.querySelector("span");
   function done(){
-    label.textContent = "Tautan disalin";
+    label.textContent = t("btn_copied");
     btn.querySelector("use").setAttribute("href", "#i-check");
     setTimeout(function(){
-      label.textContent = "Salin tautan";
+      label.textContent = t("btn_copy");
       btn.querySelector("use").setAttribute("href", "#i-copy");
     }, 2000);
   }
@@ -554,6 +784,7 @@ $("reset").addEventListener("click", function(){
   syncHargaUI(); syncDpUI(); render();
 });
 (function init(){
+  lang = getLang();
   var q = new URLSearchParams(location.search);
   function numParam(k, min, max, def){
     var v = parseFloat(q.get(k));
@@ -573,7 +804,7 @@ $("reset").addEventListener("click", function(){
   $("bunga-float").value = state.bungaFloat;
   if (state.gaji > 0) $("gaji").value = ribuan(state.gaji);
   setPills("fixed-thn", state.masaFixed); setPills("tenor", state.tenor);
-  syncHargaUI(); syncDpUI(); render();
+  syncHargaUI(); syncDpUI(); applyLang(lang, true);
 })();
 })();
 </script>
