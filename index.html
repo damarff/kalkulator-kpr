@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#fafafa">
+<meta name="description" content="Kalkulator KPR gratis: hitung cicilan rumah dengan bunga fixed lalu floating, biaya awal, dan tabel angsuran. Semua dihitung di browser, tanpa daftar.">
+<title>Kalkulator KPR — Cicilan rumahmu, kelihatan sebelum ke bank</title>
+<style>
+@font-face{font-family:"Poppins";src:url(assets/fonts/poppins-500.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Poppins";src:url(assets/fonts/poppins-600.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"Poppins";src:url(assets/fonts/poppins-700.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Poppins";src:url(assets/fonts/poppins-800.woff2) format("woff2");font-weight:800;font-style:normal;font-display:swap}
+:root{
+  --paper:#fafafa; --card:#ffffff; --ink:#111214; --ink2:#55565a; --ink3:#8a8b8f;
+  --line:#e6e6e6; --soft:#f1f1f1; --soft2:#e9e9e9;
+  --r-lg:24px; --r-md:16px;
+  --font:"Poppins",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--paper);color:var(--ink);font:500 16px/1.6 var(--font);-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-underline-offset:3px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wadah{max-width:680px;margin:0 auto;padding:0 20px 64px}
+@media (min-width:900px){.wadah{max-width:760px}}
+
+/* Bar atas */
+.atas{display:flex;align-items:center;gap:10px;padding:18px 0 4px}
+.atas .logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:17px;letter-spacing:-.01em;text-decoration:none}
+.atas .logo .dot{width:12px;height:12px;border-radius:50%;background:var(--ink);flex:none}
+.atas .chip{margin-left:auto;font-size:12.5px;font-weight:600;color:var(--ink2);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;white-space:nowrap}
+
+/* Hero */
+.hero{padding:34px 0 8px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--ink2)}
+.hero h1{font-size:clamp(38px,10.5vw,58px);line-height:1.04;font-weight:800;letter-spacing:-.03em;margin:12px 0 14px;text-wrap:balance}
+.hero p{margin:0 0 22px;color:var(--ink2);font-size:17px;line-height:1.55;max-width:52ch}
+.hero .aksi{display:flex;align-items:center;gap:16px}
+.btn-lingkaran{width:64px;height:64px;border-radius:50%;border:0;background:var(--ink);color:#fff;display:grid;place-items:center;cursor:pointer;flex:none;transition:transform .15s ease-out}
+.btn-lingkaran:active{transform:scale(.94)}
+@media (hover:hover) and (pointer:fine){.btn-lingkaran:hover{transform:scale(1.05)}}
+.btn-lingkaran svg{width:26px;height:26px}
+.hero .aksi span{font-size:14px;font-weight:600;color:var(--ink2)}
+.hero figure{margin:26px 0 0}
+.hero figure svg{width:100%;height:auto;display:block}
+.hero figcaption{font-size:12.5px;color:var(--ink3);margin-top:6px;text-align:center}
+
+/* Kartu dan bagian */
+.kartu{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:20px}
+h2{font-size:21px;line-height:1.25;font-weight:800;letter-spacing:-.02em;margin:34px 0 4px}
+.sub{color:var(--ink2);font-size:14.5px;margin:0 0 14px}
+label.field{display:block;font-weight:700;font-size:14px;margin:18px 0 8px}
+label.field:first-child{margin-top:0}
+label.field .ket{float:right;font-weight:500;color:var(--ink3);font-size:13px}
+.input{width:100%;min-height:52px;padding:12px 14px;border:1.5px solid var(--line);border-radius:var(--r-md);background:var(--card);color:var(--ink);font:600 16px var(--font);font-variant-numeric:tabular-nums}
+.input:focus{outline:2px solid var(--ink);outline-offset:0;border-color:transparent}
+.input-wrap{position:relative}
+.input-wrap .sufiks{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-weight:700;color:var(--ink3);pointer-events:none}
+.input-wrap .input{padding-right:44px}
+.bantuan{font-size:13px;color:var(--ink3);margin-top:6px}
+.salah{font-size:13.5px;color:var(--ink);font-weight:600;margin-top:6px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;margin:10px 0 0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(to right,var(--ink) 0 var(--isi,50%),var(--soft2) var(--isi,50%) 100%)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--ink);border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.25);margin-top:-10px}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:var(--soft2)}
+input[type=range]::-moz-range-progress{height:6px;border-radius:3px;background:var(--ink)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--ink);border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.pil-bar{display:flex;gap:8px;flex-wrap:wrap}
+.pil{min-height:46px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font:700 15px var(--font);cursor:pointer;transition:transform .12s ease-out}
+.pil:active{transform:scale(.96)}
+.pil[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pil-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pil-row .input{flex:1;min-width:140px}
+.grid2{display:grid;gap:0 16px}
+@media (min-width:600px){.grid2{grid-template-columns:1fr 1fr}}
+
+/* Hasil */
+.hasil-utama{text-align:center;padding:26px 20px 22px}
+.hasil-utama .label{font-size:13px;font-weight:700;letter-spacing:.1em;color:var(--ink2)}
+.hasil-utama .angka{font-size:clamp(40px,11vw,54px);font-weight:800;letter-spacing:-.03em;line-height:1.1;margin:8px 0 2px;font-variant-numeric:tabular-nums}
+.hasil-utama .per{color:var(--ink2);font-size:14px}
+.hasil-utama .nanti{margin:14px auto 0;display:inline-block;background:var(--soft);border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:600}
+.hasil-utama .nanti b{font-variant-numeric:tabular-nums}
+.cincin-wrap{display:flex;gap:20px;align-items:center;flex-wrap:wrap;justify-content:center;margin-top:18px}
+.cincin{position:relative;width:168px;height:168px;flex:none}
+.cincin svg{width:100%;height:100%;transform:rotate(-90deg)}
+.cincin .tengah{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.cincin .tengah .n{font-size:21px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.15}
+.cincin .tengah .l{font-size:12px;color:var(--ink2);font-weight:600}
+.legenda{display:grid;gap:10px;font-size:14px;min-width:200px}
+.legenda .baris{display:flex;gap:10px;align-items:baseline}
+.legenda .sw{width:12px;height:12px;border-radius:4px;flex:none;transform:translateY(1px)}
+.legenda .nm{font-weight:600}
+.legenda .vl{margin-left:auto;font-weight:800;font-variant-numeric:tabular-nums}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:16px}
+.stat .l{font-size:13px;color:var(--ink2);font-weight:600}
+.stat .v{font-size:clamp(19px,5.4vw,24px);font-weight:800;letter-spacing:-.02em;margin-top:4px;font-variant-numeric:tabular-nums}
+.stat .k{font-size:12.5px;color:var(--ink3);margin-top:2px}
+.rincian{margin-top:14px}
+.rincian .baris{display:flex;gap:12px;padding:11px 2px;border-bottom:1px solid var(--line);font-size:14.5px}
+.rincian .baris:last-child{border-bottom:0}
+.rincian .nm{font-weight:600}
+.rincian .nm small{display:block;font-weight:500;color:var(--ink3);font-size:12.5px}
+.rincian .vl{margin-left:auto;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rincian .baris.total .nm,.rincian .baris.total .vl{font-weight:800;font-size:16px}
+.rasio{margin-top:14px}
+.rasio .rel{height:10px;border-radius:5px;background:var(--soft2);overflow:hidden;margin:10px 0 6px}
+.rasio .isi-rel{height:100%;border-radius:5px;background:var(--ink)}
+.catatan{display:flex;gap:12px;border-radius:var(--r-lg);padding:14px 16px;font-size:14.5px;background:var(--soft);margin-top:14px}
+.catatan b{font-weight:700}
+.tombol{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 20px;border-radius:var(--r-md);border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:700 15px var(--font);cursor:pointer;text-decoration:none;transition:transform .12s ease-out}
+.tombol:active{transform:scale(.97)}
+.tombol.utama{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tombol.penuh{width:100%}
+.aksi-hasil{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.aksi-hasil .tombol{flex:1;min-width:150px}
+details.tabel{margin-top:14px}
+details.tabel summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;padding:16px 2px;font-weight:800;font-size:15.5px}
+details.tabel summary::-webkit-details-marker{display:none}
+details.tabel summary .ikon{transition:transform .2s ease-out}
+details.tabel[open ] summary .ikon{transform:rotate(180deg)}
+.tabel-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r-md)}
+table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:520px}
+th,td{padding:10px 12px;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:700;color:var(--ink2);font-size:12.5px;background:var(--soft)}
+tr:last-child td{border-bottom:0}
+
+/* Cara hitung + kaki */
+ol.cara{margin:0;padding-left:22px}
+ol.cara li{margin-bottom:10px}
+ol.cara li::marker{font-weight:800}
+.kaki{margin-top:44px;font-size:13px;color:var(--ink3);text-align:center;line-height:1.7}
+.kaki b{color:var(--ink2)}
+.ikon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ikon.kecil{width:16px;height:16px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 4v16m0 0 6-6m-6 6-6-6"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-caret-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
+</svg>
+
+<main class="wadah">
+  <header class="atas">
+    <a class="logo" href="#"><span class="dot"></span>Kalkulator KPR</a>
+    <span class="chip">Gratis · Tanpa daftar</span>
+  </header>
+
+  <section class="hero" aria-labelledby="judul">
+    <div class="eyebrow">KALKULATOR KPR</div>
+    <h1 id="judul">Cicilan rumahmu, kelihatan sebelum ke bank.</h1>
+    <p>Masukin harga rumah, uang muka, dan bunga. Langsung kelihatan cicilan per bulan, total bunga, sampai dana yang mesti disiapkan di awal. Semua dihitung di browser kamu, tanpa dikirim ke mana-mana.</p>
+    <div class="aksi">
+      <button class="btn-lingkaran" type="button" id="ke-hitung" aria-label="Mulai hitung"><svg class="ikon" aria-hidden="true"><use href="#i-arrow-down"/></svg></button>
+      <span>Mulai hitung, 30 detik</span>
+    </div>
+    <figure aria-hidden="true">
+      <svg viewBox="0 0 320 216" fill="none" stroke="#111214" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 196 H302"/>
+        <path d="M34 196 l3 -8 M52 196 l-2 -7 M292 196 l3 -8"/>
+        <path d="M28 34 v18 M44 26 v26 M60 34 v18"/>
+        <circle cx="272" cy="42" r="13"/>
+        <path d="M272 22 v-7 M272 62 v7 M252 42 h-7 M292 42 h7 M258 28 l-5 -5 M286 28 l5 -5 M258 56 l-5 5 M286 56 l5 5"/>
+        <path d="M104 196 V118 H216 V196"/>
+        <path d="M94 120 L160 72 L226 120"/>
+        <path d="M200 96 V74 h12 v26"/>
+        <path d="M214 66 q6 -8 2 -14 M222 70 q8 -6 6 -14"/>
+        <path d="M148 196 v-34 a12 12 0 0 1 24 0 v34" fill="#111214" stroke="none"/>
+        <circle cx="196" cy="146" r="10"/>
+        <path d="M196 136 v-4 M196 160 v-4 M186 146 h-4 M210 146 h-4"/>
+        <path d="M122 150 h14 M122 162 h14"/>
+        <path d="M66 196 l4 -22 h28 l4 22 z"/>
+        <path d="M80 174 q-2 -16 -14 -20 M80 174 q0 -18 10 -24 M80 174 q4 -14 16 -16"/>
+        <circle cx="250" cy="188" r="8"/>
+        <path d="M242 196 h28"/>
+        <circle cx="256" cy="180" r="8" fill="#111214" stroke="none"/>
+        <circle cx="60" cy="52" r="2.5" fill="#111214" stroke="none"/>
+        <circle cx="238" cy="100" r="2.5" fill="#111214" stroke="none"/>
+        <circle cx="92" cy="96" r="2.5" fill="#111214" stroke="none"/>
+      </svg>
+      <figcaption>Ilustrasi: rumah, tanaman, dan koin. Bukan foto, digambar garis.</figcaption>
+    </figure>
+  </section>
+
+  <section id="hitung" aria-labelledby="judul-hitung">
+    <h2 id="judul-hitung">Simulasimu</h2>
+    <p class="sub">Geser atau ketik angkanya. Hasil langsung berubah.</p>
+
+    <div class="kartu">
+      <label class="field" for="harga">Harga properti <span class="ket" id="harga-tampil">Rp600 jt</span></label>
+      <div class="input-wrap"><input class="input" id="harga" inputmode="numeric" autocomplete="off" value="600.000.000" aria-describedby="harga-bantuan"></div>
+      <input type="range" id="harga-slider" min="100000000" max="5000000000" step="10000000" value="600000000" aria-label="Geser harga properti">
+      <div class="bantuan" id="harga-bantuan">Rp100 jt sampai Rp5 M.</div>
+
+      <label class="field">Uang muka (DP) <span class="ket" id="dp-tampil">Rp120 jt · 20%</span></label>
+      <div class="pil-bar" role="group" aria-label="Persen uang muka">
+        <button type="button" class="pil" data-dp-pct="10" aria-pressed="false">10%</button>
+        <button type="button" class="pil" data-dp-pct="20" aria-pressed="true">20%</button>
+        <button type="button" class="pil" data-dp-pct="30" aria-pressed="false">30%</button>
+        <button type="button" class="pil" data-dp-pct="0" aria-pressed="false">Lainnya</button>
+      </div>
+      <div class="pil-row" style="margin-top:10px">
+        <div class="input-wrap"><input class="input" id="dp" inputmode="numeric" autocomplete="off" value="120.000.000" aria-label="Uang muka dalam rupiah"></div>
+      </div>
+      <div class="bantuan">Bank biasanya minta DP 10–30%. Makin besar DP, makin kecil cicilan.</div>
+
+      <div class="grid2">
+        <div>
+          <label class="field" for="bunga-fixed">Bunga fixed</label>
+          <div class="input-wrap"><input class="input" id="bunga-fixed" type="text" inputmode="decimal" autocomplete="off" value="6.75"><span class="sufiks">% / thn</span></div>
+        </div>
+        <div>
+          <label class="field">Masa fixed</label>
+          <div class="pil-bar" role="group" aria-label="Lama bunga fixed">
+            <button type="button" class="pil" data-fixed-thn="1" aria-pressed="false">1 thn</button>
+            <button type="button" class="pil" data-fixed-thn="2" aria-pressed="false">2 thn</button>
+            <button type="button" class="pil" data-fixed-thn="3" aria-pressed="true">3 thn</button>
+            <button type="button" class="pil" data-fixed-thn="5" aria-pressed="false">5 thn</button>
+          </div>
+        </div>
+      </div>
+
+      <label class="field" for="bunga-float">Bunga floating (setelah masa fixed)</label>
+      <div class="input-wrap"><input class="input" id="bunga-float" type="text" inputmode="decimal" autocomplete="off" value="11"><span class="sufiks">% / thn</span></div>
+      <div class="bantuan">Bunga floating ikut suku bunga pasar. Angka di atas cuma contoh, cek ke bank.</div>
+
+      <label class="field">Tenor</label>
+      <div class="pil-bar" role="group" aria-label="Tenor kredit">
+        <button type="button" class="pil" data-tenor="10" aria-pressed="false">10 thn</button>
+        <button type="button" class="pil" data-tenor="15" aria-pressed="false">15 thn</button>
+        <button type="button" class="pil" data-tenor="20" aria-pressed="true">20 thn</button>
+        <button type="button" class="pil" data-tenor="25" aria-pressed="false">25 thn</button>
+        <button type="button" class="pil" data-tenor="30" aria-pressed="false">30 thn</button>
+      </div>
+
+      <label class="field" for="gaji">Gaji bulanan (opsional) <span class="ket">buat cek rasio cicilan</span></label>
+      <div class="input-wrap"><input class="input" id="gaji" inputmode="numeric" autocomplete="off" placeholder="mis. 12.000.000"></div>
+      <p class="salah" id="pesan-salah" role="alert" hidden></p>
+    </div>
+  </section>
+
+  <section id="hasil" aria-labelledby="judul-hasil" aria-live="polite">
+    <h2 id="judul-hasil">Hasilnya</h2>
+    <p class="sub">Anuitas, bunga fixed dulu baru floating.</p>
+
+    <div class="kartu hasil-utama">
+      <div class="label">CICILAN PER BULAN · 3 TAHUN PERTAMA</div>
+      <div class="angka" id="cicilan-1">Rp3.649.747</div>
+      <div class="per" id="cicilan-1-ket">bunga fixed 6,75% · tenor 20 tahun</div>
+      <div class="nanti" id="cicilan-2">Setelah tahun ke-4: <b>Rp4.799.754</b>/bln · floating 11%</div>
+
+      <div class="cincin-wrap">
+        <div class="cincin" role="img" aria-label="Perbandingan pokok pinjaman dan total bunga">
+          <svg viewBox="0 0 168 168" aria-hidden="true">
+            <circle cx="84" cy="84" r="70" fill="none" stroke="#e9e9e9" stroke-width="16"/>
+            <circle id="cincin-pokok" cx="84" cy="84" r="70" fill="none" stroke="#111214" stroke-width="16" stroke-dasharray="189.9 439.8" stroke-dashoffset="0" stroke-linecap="butt"/>
+          </svg>
+          <div class="tengah"><div class="n" id="total-bayar-ringkas">Rp1,11 M</div><div class="l">total dibayar<br>selama 20 tahun</div></div>
+        </div>
+        <div class="legenda">
+          <div class="baris"><span class="sw" style="background:#111214"></span><span class="nm">Pokok pinjaman</span><span class="vl" id="leg-pokok">Rp480 jt</span></div>
+          <div class="baris"><span class="sw" style="background:#d8d8d8"></span><span class="nm">Total bunga</span><span class="vl" id="leg-bunga">Rp630,5 jt</span></div>
+          <div class="baris"><span class="sw" style="background:#f1f1f1;border:1px solid #e6e6e6"></span><span class="nm">Total dibayar</span><span class="vl" id="leg-total">Rp1,11 M</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat"><div class="l">Pokok pinjaman</div><div class="v" id="stat-pokok">Rp480 jt</div><div class="k">harga dikurangi DP</div></div>
+      <div class="stat"><div class="l">Total bunga</div><div class="v" id="stat-bunga">Rp630,5 jt</div><div class="k" id="stat-bunga-ket">selama 20 tahun</div></div>
+      <div class="stat"><div class="l">Dana awal yang disiapkan</div><div class="v" id="stat-awal">Rp157,6 jt</div><div class="k">DP + biaya-biaya di bawah</div></div>
+      <div class="stat"><div class="l">Bunga vs pokok</div><div class="v" id="stat-rasio-bunga">131%</div><div class="k">total bunga dibanding pokok</div></div>
+    </div>
+
+    <div class="kartu rincian" style="margin-top:14px">
+      <div class="baris"><span class="nm">Uang muka (DP)<small>20% dari harga properti</small></span><span class="vl" id="r-dp">Rp120 jt</span></div>
+      <div class="baris"><span class="nm">BPHTB 5%<small>dari harga dikurangi NPOPTKP Rp80 jt</small></span><span class="vl" id="r-bphtb">Rp26 jt</span></div>
+      <div class="baris"><span class="nm">Provisi bank 1%<small>dari pokok pinjaman</small></span><span class="vl" id="r-provisi">Rp4,8 jt</span></div>
+      <div class="baris"><span class="nm">Notaris, AJB &amp; balik nama<small>estimasi 1% dari harga properti</small></span><span class="vl" id="r-notaris">Rp6 jt</span></div>
+      <div class="baris"><span class="nm">Biaya administrasi<small>estimasi, beda tiap bank</small></span><span class="vl" id="r-admin">Rp750 rb</span></div>
+      <div class="baris total"><span class="nm">Siapkan di awal</span><span class="vl" id="r-total-awal">Rp157,6 jt</span></div>
+    </div>
+
+    <div class="kartu rasio" id="kartu-rasio" hidden>
+      <div style="font-weight:800">Cicilan vs gaji</div>
+      <div class="rel"><div class="isi-rel" id="rasio-bar" style="width:30%"></div></div>
+      <div style="font-size:14.5px"><b id="rasio-persen">34%</b> dari gaji bulanan (<span id="rasio-gaji">Rp12 jt</span>). <span id="rasio-catatan"></span></div>
+    </div>
+
+    <div class="aksi-hasil">
+      <button class="tombol utama" type="button" id="salin-tautan"><svg class="ikon kecil" aria-hidden="true"><use href="#i-copy"/></svg><span>Salin tautan</span></button>
+      <button class="tombol" type="button" id="reset"><svg class="ikon kecil" aria-hidden="true"><use href="#i-rotate"/></svg>Reset</button>
+    </div>
+
+    <details class="tabel">
+      <summary>Tabel angsuran per tahun <svg class="ikon kecil" aria-hidden="true"><use href="#i-caret-down"/></svg></summary>
+      <div class="tabel-wrap"><table>
+        <thead><tr><th>Tahun</th><th>Cicilan</th><th>Pokok</th><th>Bunga</th><th>Sisa pinjaman</th></tr></thead>
+        <tbody id="tabel-angsuran"></tbody>
+      </table></div>
+    </details>
+  </section>
+
+  <section aria-labelledby="judul-cara">
+    <h2 id="judul-cara">Cara hitungnya</h2>
+    <div class="kartu">
+      <ol class="cara">
+        <li><b>Pokok pinjaman</b> = harga properti dikurangi uang muka.</li>
+        <li><b>Cicilan bulanan</b> pakai rumus anuitas: cicilan tetap tiap bulan, porsi bunga besar di awal lalu mengecil.</li>
+        <li><b>Bunga fixed</b> dipakai selama masa fixed. Setelah itu cicilan dihitung ulang dengan <b>bunga floating</b> dan sisa tenor.</li>
+        <li><b>BPHTB</b> = 5% × (harga − NPOPTKP Rp80 jt). NPOPTKP bisa beda tiap daerah, cek Perda setempat.</li>
+        <li>Angka di sini <b>estimasi</b>, bukan penawaran bank. Suku bunga, provisi, dan biaya notaris bisa beda.</li>
+      </ol>
+    </div>
+    <div class="catatan"><div><b>Data kamu aman.</b> Semua hitungan jalan di browser. Tidak ada yang dikirim ke server, tidak ada akun, tidak ada iklan.</div></div>
+  </section>
+
+  <footer class="kaki">
+    Dibuat <b>Damar Gumilar</b> · <b>damarff.github.io/kalkulator-kpr</b><br>
+    Gratis, tanpa daftar. Kalau angkanya membantu, kirim tautan simulasi ini ke yang lagi cari rumah.
+  </footer>
+</main>
+<script>
+(function(){
+"use strict";
+var $ = function(id){ return document.getElementById(id); };
+var DEFAULTS = { harga:600000000, dpPct:20, bungaFixed:6.75, masaFixed:3, bungaFloat:11, tenor:20 };
+var state = { harga:DEFAULTS.harga, dp:120000000, dpPct:20, bungaFixed:6.75, masaFixed:3, bungaFloat:11, tenor:20, gaji:0 };
+
+function digits(s){ return (s||"").replace(/\D/g,""); }
+function ribuan(n){ return Math.round(n).toLocaleString("id-ID"); }
+function fmtRp(n){ return "Rp" + ribuan(n); }
+function fmtSingkat(n){
+  n = Math.round(n);
+  if (n >= 1e9) return "Rp" + (n/1e9).toLocaleString("id-ID",{maximumFractionDigits:2}) + " M";
+  if (n >= 1e6) return "Rp" + (n/1e6).toLocaleString("id-ID",{maximumFractionDigits:1}) + " jt";
+  if (n >= 1e3) return "Rp" + (n/1e3).toLocaleString("id-ID",{maximumFractionDigits:0}) + " rb";
+  return fmtRp(n);
+}
+function annuity(P, pct, n){
+  if (n <= 0 || P <= 0) return 0;
+  var r = pct/100/12;
+  if (r === 0) return P/n;
+  var f = Math.pow(1+r, n);
+  return P*r*f/(f-1);
+}
+function balanceAfter(P, pct, pmt, k){
+  if (k <= 0) return P;
+  var r = pct/100/12;
+  if (r === 0) return Math.max(0, P - pmt*k);
+  var f = Math.pow(1+r, k);
+  return Math.max(0, P*f - pmt*(f-1)/r);
+}
+function simulasi(){
+  var harga = state.harga, pokok = harga - state.dp;
+  var n = state.tenor*12, fm = Math.min(state.masaFixed*12, n);
+  var pmt1 = annuity(pokok, state.bungaFixed, n);
+  var balFixed = balanceAfter(pokok, state.bungaFixed, pmt1, fm);
+  var pmt2 = fm < n ? annuity(balFixed, state.bungaFloat, n - fm) : pmt1;
+  var bal = pokok, totBunga = 0, totBayar = 0, tahun = [];
+  for (var m = 1; m <= n; m++){
+    var rate = m <= fm ? state.bungaFixed : state.bungaFloat;
+    var pmt = m <= fm ? pmt1 : pmt2;
+    var bunga = bal*rate/100/12;
+    var prin = pmt - bunga;
+    if (m === n) prin = bal;
+    bal = Math.max(0, bal - prin);
+    totBunga += bunga; totBayar += prin + bunga;
+    var y = Math.ceil(m/12) - 1;
+    if (!tahun[y]) tahun[y] = {cicilan:0, pokok:0, bunga:0, sisa:0};
+    tahun[y].cicilan += prin + bunga; tahun[y].pokok += prin; tahun[y].bunga += bunga; tahun[y].sisa = bal;
+  }
+  var bphtb = Math.max(0, harga - 80000000) * 0.05;
+  var provisi = pokok * 0.01;
+  var notaris = harga * 0.01;
+  var admin = 750000;
+  var danaAwal = state.dp + bphtb + provisi + notaris + admin;
+  return { pokok:pokok, pmt1:pmt1, pmt2:pmt2, fm:fm, n:n, totBunga:totBunga, totBayar:totBayar,
+    bphtb:bphtb, provisi:provisi, notaris:notaris, admin:admin, danaAwal:danaAwal, tahun:tahun };
+}
+function setPills(attr, val){
+  document.querySelectorAll("[data-"+attr+"]").forEach(function(b){
+    b.setAttribute("aria-pressed", String(b.getAttribute("data-"+attr) === String(val)));
+  });
+}
+function render(){
+  var err = $("pesan-salah");
+  if (state.dp >= state.harga){
+    err.hidden = false;
+    err.textContent = "Uang muka tidak boleh sama atau lebih besar dari harga properti.";
+    $("cicilan-1").textContent = "—";
+    $("cicilan-2").innerHTML = "Perbaiki angka di atas dulu.";
+    return;
+  }
+  err.hidden = true;
+  var s = simulasi();
+  $("harga-tampil").textContent = fmtSingkat(state.harga);
+  var dpPctNow = state.dpPct === null ? Math.round(state.dp/state.harga*100) : state.dpPct;
+  $("dp-tampil").textContent = fmtSingkat(state.dp) + " · " + dpPctNow + "%";
+  $("cicilan-1").textContent = fmtRp(s.pmt1);
+  $("cicilan-1-ket").textContent = "bunga fixed " + String(state.bungaFixed).replace(".", ",") + "% · tenor " + state.tenor + " tahun";
+  if (s.fm < s.n){
+    $("cicilan-2").innerHTML = "Setelah tahun ke-" + (state.masaFixed+1) + ": <b>" + fmtRp(s.pmt2) + "</b>/bln · floating " + String(state.bungaFloat).replace(".", ",") + "%";
+  } else {
+    $("cicilan-2").innerHTML = "Bunga fixed sepanjang tenor, cicilan tidak berubah.";
+  }
+  var C = 2*Math.PI*70;
+  var frakPokok = s.totBayar > 0 ? s.pokok/s.totBayar : 1;
+  var ring = $("cincin-pokok");
+  ring.setAttribute("stroke-dasharray", (C*frakPokok).toFixed(1) + " " + C.toFixed(1));
+  $("total-bayar-ringkas").textContent = fmtSingkat(s.totBayar);
+  $("leg-pokok").textContent = fmtSingkat(s.pokok);
+  $("leg-bunga").textContent = fmtSingkat(s.totBunga);
+  $("leg-total").textContent = fmtSingkat(s.totBayar);
+  $("stat-pokok").textContent = fmtSingkat(s.pokok);
+  $("stat-bunga").textContent = fmtSingkat(s.totBunga);
+  $("stat-bunga-ket").textContent = "selama " + state.tenor + " tahun";
+  $("stat-awal").textContent = fmtSingkat(s.danaAwal);
+  $("stat-rasio-bunga").textContent = Math.round(s.totBunga/s.pokok*100) + "%";
+  $("r-dp").textContent = fmtSingkat(state.dp);
+  $("r-bphtb").textContent = fmtSingkat(s.bphtb);
+  $("r-provisi").textContent = fmtSingkat(s.provisi);
+  $("r-notaris").textContent = fmtSingkat(s.notaris);
+  $("r-admin").textContent = fmtSingkat(s.admin);
+  $("r-total-awal").textContent = fmtSingkat(s.danaAwal);
+  var kr = $("kartu-rasio");
+  if (state.gaji > 0){
+    kr.hidden = false;
+    var rasio = s.pmt1/state.gaji*100;
+    $("rasio-bar").style.width = Math.min(100, rasio).toFixed(0) + "%";
+    $("rasio-persen").textContent = Math.round(rasio) + "%";
+    $("rasio-gaji").textContent = fmtSingkat(state.gaji);
+    $("rasio-catatan").textContent = rasio > 30
+      ? "Di atas 30%, bank biasanya minta cicilan maksimal 30% dari penghasilan."
+      : "Masih di bawah batas aman bank 30%.";
+  } else {
+    kr.hidden = true;
+  }
+  var tb = $("tabel-angsuran");
+  tb.innerHTML = s.tahun.map(function(t, i){
+    return "<tr><td>Tahun " + (i+1) + "</td><td>" + fmtRp(t.cicilan) + "</td><td>" + fmtRp(t.pokok) + "</td><td>" + fmtRp(t.bunga) + "</td><td>" + fmtRp(t.sisa) + "</td></tr>";
+  }).join("");
+  var q = new URLSearchParams();
+  q.set("h", state.harga); q.set("dp", state.dp); q.set("bf", state.bungaFixed);
+  q.set("mf", state.masaFixed); q.set("fl", state.bungaFloat); q.set("t", state.tenor);
+  if (state.gaji > 0) q.set("g", state.gaji);
+  history.replaceState(null, "", location.pathname + "?" + q.toString());
+}
+function syncHargaUI(){
+  $("harga").value = ribuan(state.harga);
+  var sl = $("harga-slider");
+  sl.value = Math.min(5000000000, Math.max(100000000, state.harga));
+  sl.style.setProperty("--isi", ((sl.value-100000000)/(5000000000-100000000)*100).toFixed(1) + "%");
+}
+function syncDpUI(){
+  $("dp").value = ribuan(state.dp);
+  setPills("dp-pct", state.dpPct === null ? 0 : state.dpPct);
+}
+function bindMoneyInput(el, get, set){
+  el.addEventListener("input", function(){
+    var d = digits(el.value);
+    el.value = d === "" ? "" : ribuan(Number(d));
+    set(d === "" ? 0 : Number(d));
+    render();
+  });
+  el.addEventListener("blur", function(){
+    var v = get();
+    el.value = ribuan(v);
+  });
+}
+bindMoneyInput($("harga"), function(){ return state.harga; }, function(v){
+  state.harga = Math.min(5000000000, Math.max(0, v));
+  if (state.dpPct !== null) state.dp = Math.round(state.harga*state.dpPct/100);
+  syncHargaUI(); syncDpUI();
+});
+$("harga-slider").addEventListener("input", function(){
+  state.harga = Number(this.value);
+  if (state.dpPct !== null) state.dp = Math.round(state.harga*state.dpPct/100);
+  syncHargaUI(); syncDpUI(); render();
+});
+bindMoneyInput($("dp"), function(){ return state.dp; }, function(v){
+  state.dp = v; state.dpPct = null; syncDpUI();
+});
+bindMoneyInput($("gaji"), function(){ return state.gaji; }, function(v){ state.gaji = v; });
+document.querySelectorAll("[data-dp-pct]").forEach(function(b){
+  b.addEventListener("click", function(){
+    var p = Number(b.getAttribute("data-dp-pct"));
+    if (p === 0){ state.dpPct = null; setPills("dp-pct", 0); $("dp").focus(); $("dp").select(); }
+    else { state.dpPct = p; state.dp = Math.round(state.harga*p/100); syncDpUI(); }
+    render();
+  });
+});
+document.querySelectorAll("[data-fixed-thn]").forEach(function(b){
+  b.addEventListener("click", function(){
+    state.masaFixed = Number(b.getAttribute("data-fixed-thn"));
+    setPills("fixed-thn", state.masaFixed); render();
+  });
+});
+document.querySelectorAll("[data-tenor]").forEach(function(b){
+  b.addEventListener("click", function(){
+    state.tenor = Number(b.getAttribute("data-tenor"));
+    setPills("tenor", state.tenor); render();
+  });
+});
+[["bunga-fixed","bungaFixed"],["bunga-float","bungaFloat"]].forEach(function(pair){
+  $(pair[0]).addEventListener("input", function(){
+    var v = parseFloat(String(this.value).replace(",", "."));
+    state[pair[1]] = isNaN(v) ? 0 : Math.min(30, Math.max(0, v));
+    render();
+  });
+});
+$("ke-hitung").addEventListener("click", function(){
+  $("hitung").scrollIntoView({behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+});
+$("salin-tautan").addEventListener("click", function(){
+  var btn = this, label = btn.querySelector("span");
+  function done(){
+    label.textContent = "Tautan disalin";
+    btn.querySelector("use").setAttribute("href", "#i-check");
+    setTimeout(function(){
+      label.textContent = "Salin tautan";
+      btn.querySelector("use").setAttribute("href", "#i-copy");
+    }, 2000);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(location.href).then(done, function(){ fallback(); });
+  } else { fallback(); }
+  function fallback(){
+    var t = document.createElement("textarea");
+    t.value = location.href; document.body.appendChild(t); t.select();
+    try { document.execCommand("copy"); done(); } catch(e){}
+    document.body.removeChild(t);
+  }
+});
+$("reset").addEventListener("click", function(){
+  state.harga = DEFAULTS.harga; state.dpPct = DEFAULTS.dpPct;
+  state.dp = Math.round(state.harga*state.dpPct/100);
+  state.bungaFixed = DEFAULTS.bungaFixed; state.masaFixed = DEFAULTS.masaFixed;
+  state.bungaFloat = DEFAULTS.bungaFloat; state.tenor = DEFAULTS.tenor; state.gaji = 0;
+  $("bunga-fixed").value = state.bungaFixed; $("bunga-float").value = state.bungaFloat;
+  $("gaji").value = "";
+  setPills("fixed-thn", state.masaFixed); setPills("tenor", state.tenor);
+  syncHargaUI(); syncDpUI(); render();
+});
+(function init(){
+  var q = new URLSearchParams(location.search);
+  function numParam(k, min, max, def){
+    var v = parseFloat(q.get(k));
+    return isNaN(v) ? def : Math.min(max, Math.max(min, v));
+  }
+  state.harga = numParam("h", 100000000, 5000000000, DEFAULTS.harga);
+  state.dp = numParam("dp", 0, state.harga - 1, Math.round(state.harga*DEFAULTS.dpPct/100));
+  state.dpPct = Math.abs(state.dp/state.harga*100 - Math.round(state.dp/state.harga*100)) < 0.5
+    ? Math.round(state.dp/state.harga*100) : null;
+  if (state.dpPct !== null && [10,20,30].indexOf(state.dpPct) === -1) state.dpPct = null;
+  state.bungaFixed = numParam("bf", 0, 30, DEFAULTS.bungaFixed);
+  state.masaFixed = numParam("mf", 1, 10, DEFAULTS.masaFixed);
+  state.bungaFloat = numParam("fl", 0, 30, DEFAULTS.bungaFloat);
+  state.tenor = numParam("t", 1, 30, DEFAULTS.tenor);
+  state.gaji = numParam("g", 0, 1000000000, 0);
+  $("bunga-fixed").value = state.bungaFixed;
+  $("bunga-float").value = state.bungaFloat;
+  if (state.gaji > 0) $("gaji").value = ribuan(state.gaji);
+  setPills("fixed-thn", state.masaFixed); setPills("tenor", state.tenor);
+  syncHargaUI(); syncDpUI(); render();
+})();
+})();
+</script>
+</body>
+</html>
